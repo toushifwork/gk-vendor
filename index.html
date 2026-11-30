@@ -109,7 +109,7 @@ const T = {
     paid: 'चुका ✓', unpaid: 'बाकी', partDue: '₹{n} बाकी', changes: '{n} बदलाव', manual: 'हाथ से entry', noBills: 'अभी कोई बिल नहीं।',
     wrong: 'हिसाब में गलती लगे तो Golden Knife ऑफिस को बताएं।', yourBill: 'आपका बिल', changed: 'बदलाव', passed: 'पास हुआ बिल',
     passedBy: 'पास किया: {by} · {d}', youSent: 'आपने भेजा', weGot: 'हमें मिला', totalPassed: 'कुल पास', pay: 'भुगतान', noPay: 'अभी कोई भुगतान नहीं हुआ।',
-    seePhoto: 'आपके बिल की फोटो देखें', disagree: 'किसी बदलाव से सहमत नहीं? Golden Knife ऑफिस को बताएं।', rateWas: 'आपका रेट ₹{n} था',
+    seePhoto: 'आपके बिल की फोटो', seeGoods: 'माल की फोटो (हमने ली)', disagree: 'किसी बदलाव से सहमत नहीं? Golden Knife ऑफिस को बताएं।', rateWas: 'आपका रेट ₹{n} था',
     extraOk: 'मंज़ूर', extraNo: 'नामंज़ूर', items: 'सामान', back: 'वापस',
   },
   en: {
@@ -126,7 +126,7 @@ const T = {
     paid: 'Paid ✓', unpaid: 'Due', partDue: '₹{n} due', changes: '{n} changes', manual: 'Entered by hand', noBills: 'No bills yet.',
     wrong: 'Something wrong in the account? Tell the Golden Knife office.', yourBill: 'Your bill', changed: 'Changes', passed: 'Bill passed',
     passedBy: 'Passed by {by} · {d}', youSent: 'You sent', weGot: 'We got', totalPassed: 'Total passed', pay: 'Payments', noPay: 'No payment yet.',
-    seePhoto: 'See your bill photo', disagree: 'Don\'t agree with a change? Tell the Golden Knife office.', rateWas: 'Your rate was ₹{n}',
+    seePhoto: 'Your bill photo', seeGoods: 'Goods photo (taken by us)', disagree: 'Don\'t agree with a change? Tell the Golden Knife office.', rateWas: 'Your rate was ₹{n}',
     extraOk: 'approved', extraNo: 'not approved', items: 'Items', back: 'Back',
   },
 };
@@ -303,7 +303,7 @@ function billHtml(b) {
   }
   h += '<div class="sum" style="margin-top:10px"><b style="font-size:13px">' + t('pay') + '</b>' +
     (b.payments.length ? b.payments.map((p) => '<div><span>' + esc(day(p.date)) + (p.mode ? ' · ' + esc(p.mode) : '') + '</span><span class="got">' + rs(p.amount) + '</span></div>').join('') : '<span class="muted">' + t('noPay') + '</span>') +
-    (b.photo ? '<a href="' + esc(b.photo) + '" target="_blank" rel="noopener" style="font-weight:700;color:#8a6416">' + t('seePhoto') + '</a>' : '') + '</div>';
+    (b.photo || b.goods_photo ? '<div style="display:flex;gap:14px;justify-content:flex-start">' + (b.photo ? '<a href="' + esc(b.photo) + '" target="_blank" rel="noopener" style="font-weight:700;color:#8a6416">' + t('seePhoto') + '</a>' : '') + (b.goods_photo ? '<a href="' + esc(b.goods_photo) + '" target="_blank" rel="noopener" style="font-weight:700;color:#8a6416">' + t('seeGoods') + '</a>' : '') + '</div>' : '') + '</div>';
   return h + '<div class="hint" style="padding-bottom:16px">' + t('disagree') + '</div>';
 }
 
