@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Golden Knife – Order</title>
+<style>
+  :root { --ink:#1f1c18; --muted:#6f685e; --line:#e6dfd2; --bg:#faf7f1; --card:#fff; --gold:#b8892e; --goldsoft:#f6eeda;
+          --ok:#1f8a5b; --oksoft:#e3f3eb; --bad:#c0392b; --badsoft:#fbe6e4; --warn:#b7791f; --warnsoft:#fbf0d9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; background:var(--bg); color:var(--ink); font-size:16px; }
+  header { background:var(--ink); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:5; }
+  header b { color:#e9c675; letter-spacing:.5px; }
+  header .sp { flex:1; }
+  header button { background:transparent; color:#fff; border:1px solid #fff6; border-radius:999px; padding:5px 12px; font-size:14px; }
+  main { max-width:640px; margin:0 auto; padding:12px 16px 40px; }
+  .who { margin:4px 0 12px; }
+  .who h1 { font-size:20px; margin:0; }
+  .who p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:14px; }
+  .ohead { display:flex; justify-content:space-between; gap:8px; font-size:14px; color:var(--muted); margin-bottom:6px; }
+  .note { background:var(--goldsoft); border-radius:10px; padding:8px 10px; font-size:14px; margin-bottom:8px; }
+  .item { border-top:1px solid var(--line); padding:10px 0; }
+  .item:first-of-type { border-top:0; }
+  .iname { font-weight:700; }
+  .iwant { color:var(--muted); font-size:14px; }
+  .row { display:flex; gap:8px; margin-top:8px; }
+  .row label { flex:1; font-size:12px; color:var(--muted); }
+  .row input { width:100%; font-size:17px; padding:9px 10px; border:1px solid var(--line); border-radius:10px; margin-top:3px; background:#fff; }
+  .row input:disabled { background:#f2efe9; color:var(--muted); }
+  .seg { display:flex; gap:6px; margin-top:8px; }
+  .seg button { flex:1; padding:8px 4px; border:1px solid var(--line); background:#fff; border-radius:10px; font-size:14px; }
+  .seg button.on.ok { background:var(--oksoft); border-color:var(--ok); color:var(--ok); font-weight:700; }
+  .seg button.on.short { background:var(--warnsoft); border-color:var(--warn); color:var(--warn); font-weight:700; }
+  .seg button.on.na { background:var(--badsoft); border-color:var(--bad); color:var(--bad); font-weight:700; }
+  .warn { margin-top:6px; background:var(--badsoft); color:var(--bad); border-radius:8px; padding:7px 9px; font-size:14px; font-weight:600; }
+  .inote { width:100%; margin-top:8px; font-size:14px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; }
+  .total { display:flex; justify-content:space-between; font-weight:800; font-size:18px; padding:10px 0 4px; border-top:2px solid var(--ink); margin-top:4px; }
+  textarea { width:100%; font-size:15px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; min-height:52px; margin-top:6px; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:12px 0; font-size:15px; }
+  .check input { width:22px; height:22px; margin-top:1px; }
+  .btns { display:flex; gap:8px; }
+  .btn { flex:1; padding:13px; border-radius:12px; font-size:16px; font-weight:700; border:0; }
+  .btn.save { background:#fff; border:1.5px solid var(--ink); color:var(--ink); }
+  .btn.go { background:var(--ok); color:#fff; }
+  .btn:disabled { opacity:.45; }
+  .done { background:var(--oksoft); color:var(--ok); border-radius:10px; padding:10px; font-weight:700; text-align:center; }
+  .msg { text-align:center; color:var(--muted); padding:40px 10px; }
+  .photo { background:var(--goldsoft); border-radius:12px; padding:10px; margin-bottom:10px; font-size:14px; }
+  .photo button { width:100%; margin-top:8px; padding:11px; border-radius:10px; border:1.5px dashed var(--gold); background:#fff; font-size:15px; font-weight:700; color:var(--ink); }
+  .photo .got { color:var(--ok); font-weight:700; margin-top:6px; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; display:none; z-index:9; }
+</style>
+</head>
+<body>
+<header><b>GOLDEN KNIFE</b><span class="sp"></span><button id="lang" type="button">English</button></header>
+<main id="app"><p class="msg" id="loading">…</p></main>
+<div class="toast" id="toast"></div>
+<script>
+// Vendor page: the link's code (?t=...) is the only key. It talks to two database functions:
+// vendor_portal (read the open orders of this link) and vendor_portal_save (save / dispatch).
+const SUPABASE_URL = 'https://cetxlyxfhgkwjkyesglb.supabase.co';
+const PUBLIC_KEY = 'sb_publishable_8_hihwyQAlUxt2lUM_XQhg_L1BAtkKl'; // public by design (same as the app)
+
+const T = {
+  hi: {
+    loading: 'लोड हो रहा है…', other: 'English', site: 'साइट', orderOf: 'ऑर्डर', want: 'हमें चाहिए',
+    qty: 'आप कितना भेजेंगे', rate: 'रेट (₹ प्रति {u})', have: 'है', short: 'कम है', na: 'नहीं है',
+    higher: 'पिछली बार ₹{old} था, आप ₹{new} मांग रहे हैं — यह ज़्यादा है।',
+    itemNote: 'नोट (जैसे पैक साइज़ 500 ग्राम)', total: 'कुल', orderNote: 'हमारे लिए कोई बात लिखें (ज़रूरी नहीं)',
+    tick: 'मैंने माल गिनकर इस लिस्ट से मिला लिया है', save: 'सेव करें', dispatch: 'डिस्पैच करें',
+    sure: 'डिस्पैच के बाद बदलाव नहीं होगा। भेज दें?', saved: 'सेव हो गया ✓', sent: 'डिस्पैच हो गया ✓ धन्यवाद!',
+    dispatched: 'डिस्पैच हो चुका है ✓', none: 'अभी कोई नया ऑर्डर नहीं है। नया ऑर्डर आने पर WhatsApp पर बताया जाएगा।',
+    off: 'यह लिंक बंद है। Golden Knife से नया लिंक मांगें।', closed: 'यह ऑर्डर बंद हो चुका है।', err: 'कुछ गड़बड़ हुई, दोबारा कोशिश करें।',
+    savedAt: 'आखिरी बार सेव', ourNote: 'हमारी बात',
+    photoAsk: 'फॉर्म भरना मुश्किल है? हाथ से बना बिल की फोटो भेज दें, बाकी हम भर लेंगे।', photoBtn: '📷 बिल की फोटो भेजें',
+    photoMore: '📷 एक और फोटो', photoGot: 'बिल की फोटो मिल गई ✓ ({n}) — अब नीचे टिक करके डिस्पैच करें।', uploading: 'फोटो भेज रहे हैं…',
+  },
+  en: {
+    loading: 'Loading…', other: 'हिंदी', site: 'Site', orderOf: 'Order', want: 'We need',
+    qty: 'You will send', rate: 'Rate (₹ per {u})', have: 'Available', short: 'Short', na: 'Not available',
+    higher: 'Last time it was ₹{old}, you are asking ₹{new} — this is higher.',
+    itemNote: 'Note (e.g. pack size 500 g)', total: 'Total', orderNote: 'A note for us (optional)',
+    tick: 'I have counted the goods and matched them with this list', save: 'Save', dispatch: 'Dispatch',
+    sure: 'After dispatch nothing can be changed. Send now?', saved: 'Saved ✓', sent: 'Dispatched ✓ Thank you!',
+    dispatched: 'Dispatched ✓', none: 'No new order right now. You will get a WhatsApp message when there is one.',
+    off: 'This link is off. Ask Golden Knife for a new link.', closed: 'This order is closed.', err: 'Something went wrong, please try again.',
+    savedAt: 'Last saved', ourNote: 'Our note',
+    photoAsk: 'Hard to fill the form? Send a photo of your hand-written bill, we will fill the rest.', photoBtn: '📷 Send bill photo',
+    photoMore: '📷 One more photo', photoGot: 'Bill photo received ✓ ({n}) — now tick below and dispatch.', uploading: 'Sending photo…',
+  },
+};
+let lang = 'hi';
+try { lang = localStorage.getItem('gk_vendor_lang') || 'hi'; } catch (e) {}
+const t = (k, p) => (T[lang][k] || k).replace(/\{(\w+)\}/g, (_, x) => (p && p[x] != null ? p[x] : ''));
+const token = new URLSearchParams(location.search).get('t') || '';
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+const fmt = (n) => (n == null ? '' : (Math.round(n * 100) / 100).toLocaleString('en-IN'));
+const day = (s) => { try { return new Date(s).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+let data = null;
+const state = {}; // line id -> { q, r, s, n }
+
+async function rpc(fn, body) {
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const j = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((j && j.message) || 'ERR');
+  return j;
+}
+
+function toast(m) { const el = document.getElementById('toast'); el.textContent = m; el.style.display = 'block'; setTimeout(() => (el.style.display = 'none'), 2600); }
+function errText(e) { const m = String(e && e.message); return m.includes('LINK_OFF') ? t('off') : m.includes('ORDER_CLOSED') ? t('closed') : m.includes('ALREADY_DISPATCHED') ? t('dispatched') : t('err'); }
+
+async function load() {
+  document.getElementById('lang').textContent = t('other');
+  document.documentElement.lang = lang;
+  if (!token) { document.getElementById('app').innerHTML = '<p class="msg">' + t('off') + '</p>'; return; }
+  try {
+    data = await rpc('vendor_portal', { p_token: token });
+    for (const o of data.orders) for (const l of o.lines || []) {
+      if (!state[l.id]) state[l.id] = {
+        q: l.v_qty != null ? l.v_qty : l.qty,
+        r: l.v_rate != null ? l.v_rate : l.last_rate,
+        s: l.v_status || 'ok',
+        n: l.v_note || '',
+      };
+    }
+    render();
+  } catch (e) { document.getElementById('app').innerHTML = '<p class="msg">' + esc(errText(e)) + '</p>'; }
+}
+
+function lineHtml(o, l, locked) {
+  const s = state[l.id];
+  const higher = l.last_rate != null && num(s.r) != null && num(s.r) > l.last_rate;
+  const dis = locked ? 'disabled' : '';
+  return '<div class="item" data-line="' + l.id + '">' +
+    '<div class="iname">' + esc(l.item) + '</div>' +
+    '<div class="iwant">' + t('want') + ': <b>' + fmt(l.qty) + ' ' + esc(l.unit) + '</b></div>' +
+    '<div class="seg">' + ['ok', 'short', 'na'].map((k) =>
+      '<button type="button" ' + dis + ' class="' + k + (s.s === k ? ' on' : '') + '" data-act="st" data-v="' + k + '">' + t(k === 'ok' ? 'have' : k) + '</button>').join('') + '</div>' +
+    (s.s === 'na' ? '' :
+      '<div class="row"><label>' + t('qty') + ' (' + esc(l.unit) + ')<input ' + dis + ' inputmode="decimal" data-act="q" value="' + esc(s.q) + '"></label>' +
+      '<label>' + esc(t('rate', { u: l.unit || '1' })) + '<input ' + dis + ' inputmode="decimal" data-act="r" value="' + esc(s.r == null ? '' : s.r) + '"></label></div>' +
+      (higher ? '<div class="warn">' + esc(t('higher', { old: fmt(l.last_rate), new: fmt(num(s.r)) })) + '</div>' : '')) +
+    '<input class="inote" ' + dis + ' data-act="n" placeholder="' + esc(t('itemNote')) + '" value="' + esc(s.n) + '">' +
+    '</div>';
+}
+
+function total(o) { return (o.lines || []).reduce((a, l) => { const s = state[l.id]; return s.s === 'na' ? a : a + (num(s.q) || 0) * (num(s.r) || 0); }, 0); }
+
+function render() {
+  const app = document.getElementById('app');
+  let h = '<div class="who"><h1>' + esc(data.vendor) + '</h1><p>' + t('site') + ': ' + esc(data.site) + '</p></div>';
+  if (!data.orders.length) h += '<div class="card msg">' + t('none') + '</div>';
+  for (const o of data.orders) {
+    const locked = !!o.dispatched_at;
+    h += '<div class="card" data-order="' + o.id + '">' +
+      '<div class="ohead"><span>' + t('orderOf') + ' · ' + esc(day(o.sent_at)) + '</span>' +
+      (o.saved_at && !locked ? '<span>' + t('savedAt') + ' ' + esc(day(o.saved_at)) + '</span>' : '') + '</div>' +
+      (o.note ? '<div class="note">' + t('ourNote') + ': ' + esc(o.note) + '</div>' : '') +
+      (locked ? '' : '<div class="photo">' + (o.photos ? '<div class="got">' + esc(t('photoGot', { n: o.photos })) + '</div>' : t('photoAsk')) +
+        (o.photos >= 5 ? '' : '<button type="button" data-act="photo">' + t(o.photos ? 'photoMore' : 'photoBtn') + '</button>') + '</div>') +
+      (o.lines || []).map((l) => lineHtml(o, l, locked)).join('') +
+      '<div class="total"><span>' + t('total') + '</span><span data-total>₹' + fmt(total(o)) + '</span></div>' +
+      (locked
+        ? '<div class="done">' + t('dispatched') + ' · ' + esc(day(o.dispatched_at)) + '</div>'
+        : '<textarea data-act="on" placeholder="' + esc(t('orderNote')) + '">' + esc(o.vendor_note || '') + '</textarea>' +
+          '<label class="check"><input type="checkbox" data-act="tick"> <span>' + t('tick') + '</span></label>' +
+          '<div class="btns"><button class="btn save" type="button" data-act="save">' + t('save') + '</button>' +
+          '<button class="btn go" type="button" data-act="go" disabled>' + t('dispatch') + '</button></div>') +
+      '</div>';
+  }
+  app.innerHTML = h;
+}
+
+function payload(o) {
+  return (o.lines || []).map((l) => {
+    const s = state[l.id];
+    return { id: l.id, v_status: s.s, v_qty: s.s === 'na' ? 0 : num(s.q), v_rate: num(s.r), v_note: s.n };
+  });
+}
+
+async function save(o, card, dispatch) {
+  const note = (card.querySelector('[data-act="on"]') || {}).value || '';
+  card.querySelectorAll('.btn').forEach((b) => (b.disabled = true));
+  try {
+    await rpc('vendor_portal_save', { p_token: token, p_order: o.id, p_lines: payload(o), p_note: note, p_dispatch: dispatch });
+    toast(dispatch ? t('sent') : t('saved'));
+    data = null; for (const k in state) delete state[k];
+    await load();
+  } catch (e) { toast(errText(e)); load(); }
+}
+
+// bill photo: camera / gallery -> made small on the phone (max 1400 px, JPEG) -> photo-upload function (checked by the link's code)
+function pickPhoto(o) {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/*';
+  inp.setAttribute('capture', 'environment');
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    toast(t('uploading'));
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
+      const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const b64 = c.toDataURL('image/jpeg', 0.72).split(',')[1];
+      const res = await fetch(SUPABASE_URL + '/functions/v1/photo-upload', {
+        method: 'POST',
+        headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vendor_token: token, order_id: o.id, data: b64 }),
+      });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.ok) throw new Error(j.error || 'ERR');
+      data = null; for (const x in state) delete state[x];
+      await load();
+    } catch (e) { toast(errText(e)); }
+  };
+  inp.click();
+}
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-act]');
+  if (!el || !data) return;
+  if (el.id === 'lang') return;
+  const card = el.closest('[data-order]');
+  const o = card && data.orders.find((x) => x.id === card.dataset.order);
+  const act = el.dataset.act;
+  if (act === 'st') {
+    const id = el.closest('[data-line]').dataset.line;
+    state[id].s = el.dataset.v;
+    if (el.dataset.v === 'ok') { const l = o.lines.find((x) => x.id === id); if (num(state[id].q) == null || num(state[id].q) < l.qty) state[id].q = l.qty; }
+    render();
+  } else if (act === 'photo') pickPhoto(o);
+  else if (act === 'save') save(o, card, false);
+  else if (act === 'go') { if (confirm(t('sure'))) save(o, card, true); }
+});
+
+document.addEventListener('input', (ev) => {
+  const el = ev.target;
+  const act = el.dataset && el.dataset.act;
+  if (!act || !data) return;
+  const card = el.closest('[data-order]');
+  const o = card && data.orders.find((x) => x.id === card.dataset.order);
+  if (act === 'tick') { card.querySelector('[data-act="go"]').disabled = !el.checked; return; }
+  const lineEl = el.closest('[data-line]');
+  if (!lineEl) return;
+  const id = lineEl.dataset.line, l = o.lines.find((x) => x.id === id), s = state[id];
+  if (act === 'q') {
+    s.q = el.value;
+    const q = num(el.value);
+    if (q != null && q < l.qty && s.s === 'ok') { s.s = 'short'; lineEl.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.v === 'short')); }
+  }
+  if (act === 'n') s.n = el.value;
+  if (act === 'r') {
+    s.r = el.value;
+    const higher = l.last_rate != null && num(el.value) != null && num(el.value) > l.last_rate;
+    let w = lineEl.querySelector('.warn');
+    if (higher) {
+      if (!w) { w = document.createElement('div'); w.className = 'warn'; el.closest('.row').after(w); }
+      w.textContent = t('higher', { old: fmt(l.last_rate), new: fmt(num(el.value)) });
+    } else if (w) w.remove();
+  }
+  card.querySelector('[data-total]').textContent = '₹' + fmt(total(o));
+});
+
+document.getElementById('lang').addEventListener('click', () => {
+  lang = lang === 'hi' ? 'en' : 'hi';
+  try { localStorage.setItem('gk_vendor_lang', lang); } catch (e) {}
+  document.getElementById('lang').textContent = t('other');
+  if (data) render(); else load();
+});
+
+document.getElementById('loading').textContent = t('loading');
+load();
+</script>
+</body>
+</html>
