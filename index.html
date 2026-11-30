@@ -6,115 +6,187 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Golden Knife – Order</title>
 <style>
-  :root { --ink:#1f1c18; --muted:#6f685e; --line:#e6dfd2; --bg:#faf7f1; --card:#fff; --gold:#b8892e; --goldsoft:#f6eeda;
-          --ok:#1f8a5b; --oksoft:#e3f3eb; --bad:#c0392b; --badsoft:#fbe6e4; --warn:#b7791f; --warnsoft:#fbf0d9; }
+  :root { --ink:#1f1c18; --muted:#5f584e; --line:#e6dfd2; --soft:#f0ebe1; --bg:#faf7f1; --head:#f3eee4; --gold:#e9c675;
+          --ok:#1f7a50; --oksoft:#e3f3eb; --bad:#b42318; --badsoft:#fbe6e4; --warn:#9a5b00; --warnsoft:#fbf0d9; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; background:var(--bg); color:var(--ink); font-size:16px; }
-  header { background:var(--ink); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:5; }
-  header b { color:#e9c675; letter-spacing:.5px; }
-  header .sp { flex:1; }
-  header button { background:transparent; color:#fff; border:1px solid #fff6; border-radius:999px; padding:5px 12px; font-size:14px; }
-  main { max-width:640px; margin:0 auto; padding:12px 16px 40px; }
-  .who { margin:4px 0 12px; }
-  .who h1 { font-size:20px; margin:0; }
-  .who p { margin:2px 0 0; color:var(--muted); font-size:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:14px; }
-  .ohead { display:flex; justify-content:space-between; gap:8px; font-size:14px; color:var(--muted); margin-bottom:6px; }
-  .note { background:var(--goldsoft); border-radius:10px; padding:8px 10px; font-size:14px; margin-bottom:8px; }
-  .item { border-top:1px solid var(--line); padding:10px 0; }
-  .item:first-of-type { border-top:0; }
-  .iname { font-weight:700; }
-  .iwant { color:var(--muted); font-size:14px; }
-  .row { display:flex; gap:8px; margin-top:8px; }
-  .row label { flex:1; font-size:12px; color:var(--muted); }
-  .row input { width:100%; font-size:17px; padding:9px 10px; border:1px solid var(--line); border-radius:10px; margin-top:3px; background:#fff; }
-  .row input:disabled { background:#f2efe9; color:var(--muted); }
-  .seg { display:flex; gap:6px; margin-top:8px; }
-  .seg button { flex:1; padding:8px 4px; border:1px solid var(--line); background:#fff; border-radius:10px; font-size:14px; }
-  .seg button.on.ok { background:var(--oksoft); border-color:var(--ok); color:var(--ok); font-weight:700; }
-  .seg button.on.short { background:var(--warnsoft); border-color:var(--warn); color:var(--warn); font-weight:700; }
-  .seg button.on.na { background:var(--badsoft); border-color:var(--bad); color:var(--bad); font-weight:700; }
-  .warn { margin-top:6px; background:var(--badsoft); color:var(--bad); border-radius:8px; padding:7px 9px; font-size:14px; font-weight:600; }
-  .inote { width:100%; margin-top:8px; font-size:14px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; }
-  .total { display:flex; justify-content:space-between; font-weight:800; font-size:18px; padding:10px 0 4px; border-top:2px solid var(--ink); margin-top:4px; }
-  textarea { width:100%; font-size:15px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; min-height:52px; margin-top:6px; }
-  .check { display:flex; gap:10px; align-items:flex-start; margin:12px 0; font-size:15px; }
-  .check input { width:22px; height:22px; margin-top:1px; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 14px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+  input, select, button, textarea { font: inherit; }
+  .top { background:var(--ink); color:#fff; position:sticky; top:0; z-index:5; }
+  .bar { display:flex; align-items:center; gap:8px; padding:9px 12px; }
+  .bar b { color:var(--gold); letter-spacing:.5px; }
+  .bar .sp { flex:1; }
+  .bar button { background:transparent; color:#fff; border:1px solid #ffffff66; border-radius:999px; padding:4px 10px; font-size:12px; min-height:30px; }
+  .tabs { display:grid; grid-template-columns:1fr 1fr; padding:0 12px; }
+  .tabs button { background:none; border:0; color:#ffffffaa; font-weight:700; padding:9px 0; border-bottom:3px solid transparent; }
+  .tabs button.on { color:#fff; border-bottom-color:var(--gold); font-weight:800; }
+  main { max-width:560px; margin:0 auto; padding-bottom:30px; }
+  .who { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; padding:10px 12px 6px; }
+  .who .n { font-size:17px; font-weight:800; }
+  .who .s, .muted { font-size:12px; color:var(--muted); }
+  .box { margin:0 8px; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .g5 { display:grid; grid-template-columns:minmax(0,1fr) 44px 58px 58px 62px; gap:4px; align-items:center; }
+  .hd { padding:7px 8px; background:var(--head); font-size:11px; font-weight:700; color:var(--muted); }
+  .r { text-align:right; } .c { text-align:center; }
+  .row { padding:4px 8px; border-top:1px solid var(--soft); }
+  .nm { font-weight:600; font-size:13px; line-height:1.2; }
+  .sub { font-size:10.5px; color:var(--muted); }
+  .red { color:var(--bad); font-weight:700; }
+  .cell { width:100%; min-height:32px; border-radius:6px; padding:4px 5px; text-align:center; font-size:14px; border:1px solid var(--line); background:#fff; }
+  .cell.less { border:1.5px solid #b7791f; background:var(--warnsoft); }
+  .cell.none, .cell.high { border:1.5px solid var(--bad); background:var(--badsoft); color:var(--bad); }
+  .cell.high { font-weight:700; }
+  .unit { border:0; background:transparent; font-size:11px; color:#8a6416; font-weight:700; padding:0; width:100%; text-align:center; }
+  .pack { display:flex; align-items:center; gap:6px; margin:4px 0 2px; padding:5px 8px; background:#fff7e6; border-radius:6px; font-size:12px; }
+  .pack input { width:56px; border:1px solid var(--line); border-radius:6px; padding:4px; text-align:center; font-size:13px; background:#fff; }
+  .amt { text-align:right; font-weight:700; font-size:13px; }
+  .add { margin:6px 8px; min-height:34px; padding:0 10px; border-radius:6px; border:1px dashed #b9b0a1; background:#fff; font-size:12.5px; font-weight:700; color:var(--muted); }
+  .xname { width:100%; min-height:30px; border:1px solid var(--line); border-radius:6px; padding:3px 6px; font-size:13px; }
+  .tot { display:flex; justify-content:space-between; align-items:center; padding:9px 10px; border-top:2px solid var(--ink); font-weight:800; font-size:17px; }
+  .hint { padding:4px 12px 0; font-size:11px; color:var(--muted); }
+  .act { padding:10px 12px 0; display:flex; flex-direction:column; gap:8px; }
+  .act input[type=text] { width:100%; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:#fff; font-size:13px; }
+  .tick { display:flex; gap:8px; align-items:center; font-size:13px; }
+  .tick input { width:20px; height:20px; margin:0; }
   .btns { display:flex; gap:8px; }
-  .btn { flex:1; padding:13px; border-radius:12px; font-size:16px; font-weight:700; border:0; }
-  .btn.save { background:#fff; border:1.5px solid var(--ink); color:var(--ink); }
-  .btn.go { background:var(--ok); color:#fff; }
+  .btn { flex:1; min-height:44px; border-radius:10px; font-weight:800; font-size:14px; border:1.5px solid var(--ink); background:#fff; }
+  .btn.go { flex:1.4; border:0; color:#fff; background:var(--ok); }
   .btn:disabled { opacity:.45; }
-  .done { background:var(--oksoft); color:var(--ok); border-radius:10px; padding:10px; font-weight:700; text-align:center; }
-  .msg { text-align:center; color:var(--muted); padding:40px 10px; }
-  .photo { background:var(--goldsoft); border-radius:12px; padding:10px; margin-bottom:10px; font-size:14px; }
-  .photo button { width:100%; margin-top:8px; padding:11px; border-radius:10px; border:1.5px dashed var(--gold); background:#fff; font-size:15px; font-weight:700; color:var(--ink); }
-  .photo .got { color:var(--ok); font-weight:700; margin-top:6px; }
+  .photo { margin:14px 12px 16px; padding:10px; border:1.5px dashed #c9a14a; border-radius:10px; background:#fffaf0; display:flex; flex-direction:column; gap:8px; }
+  .photo .t { font-size:12.5px; font-weight:700; }
+  .photo .l { display:flex; gap:8px; align-items:center; }
+  .photo button { display:flex; align-items:center; gap:6px; min-height:40px; padding:0 12px; border-radius:8px; border:1px solid #c9a14a; background:#fff; font-weight:700; font-size:13px; }
+  .photo label { flex:1; display:flex; align-items:center; gap:6px; font-size:12.5px; }
+  .photo input { width:100%; border:1px solid var(--line); border-radius:8px; padding:8px; background:#fff; font-size:14px; }
+  .got { color:var(--ok); font-weight:700; font-size:12.5px; }
+  .done { margin:10px 8px; background:var(--oksoft); color:var(--ok); border-radius:10px; padding:10px; font-weight:800; text-align:center; }
+  .msg { text-align:center; color:var(--muted); padding:40px 16px; }
+  .k3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:0 12px 10px; }
+  .k3 div { border-radius:10px; padding:8px; background:#fff; border:1px solid var(--line); }
+  .k3 small { display:block; font-size:11px; color:var(--muted); }
+  .k3 b { font-size:17px; }
+  .g4 { display:grid; grid-template-columns:58px 40px minmax(0,1fr) 84px; gap:4px; align-items:center; }
+  .bill { padding:8px; border-top:1px solid var(--soft); font-size:13px; width:100%; background:none; border-left:0; border-right:0; border-bottom:0; text-align:left; color:inherit; }
+  .st { text-align:right; font-size:11.5px; font-weight:800; }
+  .st.p { color:var(--ok); } .st.u { color:var(--bad); } .st.h { color:var(--warn); }
+  .tag { display:block; text-align:right; font-size:10.5px; font-weight:700; }
+  .sum { margin:10px 8px 0; padding:10px; border-radius:10px; background:#fff; border:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
+  .sum div { display:flex; justify-content:space-between; font-size:13px; }
+  .sum .big { font-size:17px; font-weight:800; border-top:1px solid var(--soft); padding-top:6px; }
+  .g5b { display:grid; grid-template-columns:minmax(0,1fr) 54px 54px 52px 60px; gap:4px; align-items:center; font-size:13px; }
+  .hot { background:#fff4f2; }
+  .why { font-size:11.5px; color:#8a2a1e; margin-top:2px; }
+  .back { background:none; border:0; color:var(--gold); font-weight:800; font-size:20px; padding:0 6px 0 0; }
   .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; display:none; z-index:9; }
 </style>
 </head>
 <body>
-<header><b>GOLDEN KNIFE</b><span class="sp"></span><button id="lang" type="button">English</button></header>
+<div class="top">
+  <div class="bar"><b>GOLDEN KNIFE</b><span class="sp"></span><button id="lang" type="button">English</button></div>
+  <div class="tabs" id="tabs" hidden><button type="button" id="tabO" class="on"></button><button type="button" id="tabA"></button></div>
+</div>
 <main id="app"><p class="msg" id="loading">…</p></main>
 <div class="toast" id="toast"></div>
 <script>
-// Vendor page: the link's code (?t=...) is the only key. It talks to two database functions:
-// vendor_portal (read the open orders of this link) and vendor_portal_save (save / dispatch).
+// Vendor page (like his paper bill). The link's code (?t=...) is the only key; it talks to
+// vendor_portal (open orders + his account), vendor_portal_save (save / dispatch) and vendor_portal_bill (one bill).
 const SUPABASE_URL = 'https://cetxlyxfhgkwjkyesglb.supabase.co';
 const PUBLIC_KEY = 'sb_publishable_8_hihwyQAlUxt2lUM_XQhg_L1BAtkKl'; // public by design (same as the app)
+const UNITS = ['kg', 'gram', 'ltr', 'ml', 'pc', 'pkt', 'box', 'btl', 'puda', 'bundle', 'bori'];
+const UL = { hi: { gram: 'ग्राम', puda: 'पुड़ा', bundle: 'बंडल', bori: 'बोरी', box: 'डिब्बा', btl: 'बोतल' }, en: { gram: 'g', puda: 'puda', bundle: 'bundle', bori: 'bori' } };
 
 const T = {
   hi: {
-    loading: 'लोड हो रहा है…', other: 'English', site: 'साइट', orderOf: 'ऑर्डर', want: 'हमें चाहिए',
-    qty: 'आप कितना भेजेंगे', rate: 'रेट (₹ प्रति {u})', have: 'है', short: 'कम है', na: 'नहीं है',
-    higher: 'पिछली बार ₹{old} था, आप ₹{new} मांग रहे हैं — यह ज़्यादा है।',
-    itemNote: 'नोट (जैसे पैक साइज़ 500 ग्राम)', total: 'कुल', orderNote: 'हमारे लिए कोई बात लिखें (ज़रूरी नहीं)',
-    tick: 'मैंने माल गिनकर इस लिस्ट से मिला लिया है', save: 'सेव करें', dispatch: 'डिस्पैच करें',
-    sure: 'डिस्पैच के बाद बदलाव नहीं होगा। भेज दें?', saved: 'सेव हो गया ✓', sent: 'डिस्पैच हो गया ✓ धन्यवाद!',
-    dispatched: 'डिस्पैच हो चुका है ✓', none: 'अभी कोई नया ऑर्डर नहीं है। नया ऑर्डर आने पर WhatsApp पर बताया जाएगा।',
-    off: 'यह लिंक बंद है। Golden Knife से नया लिंक मांगें।', closed: 'यह ऑर्डर बंद हो चुका है।', err: 'कुछ गड़बड़ हुई, दोबारा कोशिश करें।',
-    savedAt: 'आखिरी बार सेव', ourNote: 'हमारी बात',
-    photoAsk: 'फॉर्म भरना मुश्किल है? हाथ से बना बिल की फोटो भेज दें, बाकी हम भर लेंगे।', photoBtn: '📷 बिल की फोटो भेजें',
-    photoMore: '📷 एक और फोटो', photoGot: 'बिल की फोटो मिल गई ✓ ({n}) — अब नीचे टिक करके डिस्पैच करें।', uploading: 'फोटो भेज रहे हैं…',
+    other: 'English', loading: 'लोड हो रहा है…', order: 'ऑर्डर', account: 'हिसाब', due: 'बाकी', item: 'सामान', need: 'चाहिए', send: 'भेजेंगे',
+    rate: 'रेट ₹', amount: 'रकम', total: 'कुल', lastWas: 'पिछली बार ₹{n} था', notOrdered: 'ऑर्डर में नहीं था', sameAsLast: 'पिछली बार जैसा',
+    packQ: '1 {u} में कितना?', add: '+ सामान जोड़ें', itemName: 'सामान का नाम',
+    hint: 'कम भेज रहे हैं तो कम लिखें, नहीं है तो 0 लिखें। यूनिट बदलनी हो तो उस पर दबाएं।', note: 'कोई बात लिखें (ज़रूरी नहीं)',
+    tick: 'माल गिनकर इस लिस्ट से मिला लिया', save: 'सेव करें', go: 'भेज दें (डिस्पैच)', sure: 'डिस्पैच के बाद बदलाव नहीं होगा। भेज दें?',
+    photoT: 'लिस्ट नहीं भरनी? अपने बिल की फोटो भेज दें', photoB: 'बिल की फोटो', photoMore: 'एक और फोटो', billTotal: 'बिल का कुल', totalRs: 'कुल ₹',
+    photoGot: 'फोटो मिल गई ✓ ({n})', uploading: 'फोटो भेज रहे हैं…', saved: 'सेव हो गया ✓', sent: 'डिस्पैच हो गया ✓ धन्यवाद!',
+    dispatched: 'डिस्पैच हो चुका ✓', none: 'अभी कोई नया ऑर्डर नहीं है। नया ऑर्डर आने पर WhatsApp पर बताया जाएगा।',
+    off: 'यह लिंक बंद है। Golden Knife से नया लिंक मांगें।', closed: 'यह ऑर्डर बंद हो चुका है।', err: 'कुछ गड़बड़ हुई, दोबारा कोशिश करें।', ourNote: 'हमारी बात',
+    monthBills: 'इस महीने बिल', monthPaid: 'इस महीने मिला', date: 'तारीख', site: 'साइट', bill: 'बिल', status: 'स्थिति',
+    paid: 'चुका ✓', unpaid: 'बाकी', partDue: '₹{n} बाकी', changes: '{n} बदलाव', manual: 'हाथ से entry', noBills: 'अभी कोई बिल नहीं।',
+    wrong: 'हिसाब में गलती लगे तो Golden Knife ऑफिस को बताएं।', yourBill: 'आपका बिल', changed: 'बदलाव', passed: 'पास हुआ बिल',
+    passedBy: 'पास किया: {by} · {d}', youSent: 'आपने भेजा', weGot: 'हमें मिला', totalPassed: 'कुल पास', pay: 'भुगतान', noPay: 'अभी कोई भुगतान नहीं हुआ।',
+    seePhoto: 'आपके बिल की फोटो देखें', disagree: 'किसी बदलाव से सहमत नहीं? Golden Knife ऑफिस को बताएं।', rateWas: 'आपका रेट ₹{n} था',
+    extraOk: 'मंज़ूर', extraNo: 'नामंज़ूर', items: 'सामान', back: 'वापस',
   },
   en: {
-    loading: 'Loading…', other: 'हिंदी', site: 'Site', orderOf: 'Order', want: 'We need',
-    qty: 'You will send', rate: 'Rate (₹ per {u})', have: 'Available', short: 'Short', na: 'Not available',
-    higher: 'Last time it was ₹{old}, you are asking ₹{new} — this is higher.',
-    itemNote: 'Note (e.g. pack size 500 g)', total: 'Total', orderNote: 'A note for us (optional)',
-    tick: 'I have counted the goods and matched them with this list', save: 'Save', dispatch: 'Dispatch',
-    sure: 'After dispatch nothing can be changed. Send now?', saved: 'Saved ✓', sent: 'Dispatched ✓ Thank you!',
+    other: 'हिंदी', loading: 'Loading…', order: 'Order', account: 'Account', due: 'Due', item: 'Item', need: 'Need', send: 'You send',
+    rate: 'Rate ₹', amount: 'Amount', total: 'Total', lastWas: 'Last time ₹{n}', notOrdered: 'Not in the order', sameAsLast: 'Same as last time',
+    packQ: 'How much in 1 {u}?', add: '+ Add item', itemName: 'Item name',
+    hint: 'Sending less? Write less. Not available? Write 0. Tap the unit to change it.', note: 'A note for us (optional)',
+    tick: 'I counted the goods and matched them with this list', save: 'Save', go: 'Send (dispatch)', sure: 'After dispatch nothing can be changed. Send now?',
+    photoT: 'Don\'t want to fill the list? Send a photo of your bill', photoB: 'Bill photo', photoMore: 'One more photo', billTotal: 'Bill total', totalRs: 'Total ₹',
+    photoGot: 'Photo received ✓ ({n})', uploading: 'Sending photo…', saved: 'Saved ✓', sent: 'Dispatched ✓ Thank you!',
     dispatched: 'Dispatched ✓', none: 'No new order right now. You will get a WhatsApp message when there is one.',
-    off: 'This link is off. Ask Golden Knife for a new link.', closed: 'This order is closed.', err: 'Something went wrong, please try again.',
-    savedAt: 'Last saved', ourNote: 'Our note',
-    photoAsk: 'Hard to fill the form? Send a photo of your hand-written bill, we will fill the rest.', photoBtn: '📷 Send bill photo',
-    photoMore: '📷 One more photo', photoGot: 'Bill photo received ✓ ({n}) — now tick below and dispatch.', uploading: 'Sending photo…',
+    off: 'This link is off. Ask Golden Knife for a new link.', closed: 'This order is closed.', err: 'Something went wrong, please try again.', ourNote: 'Our note',
+    monthBills: 'Bills this month', monthPaid: 'Paid this month', date: 'Date', site: 'Site', bill: 'Bill', status: 'Status',
+    paid: 'Paid ✓', unpaid: 'Due', partDue: '₹{n} due', changes: '{n} changes', manual: 'Entered by hand', noBills: 'No bills yet.',
+    wrong: 'Something wrong in the account? Tell the Golden Knife office.', yourBill: 'Your bill', changed: 'Changes', passed: 'Bill passed',
+    passedBy: 'Passed by {by} · {d}', youSent: 'You sent', weGot: 'We got', totalPassed: 'Total passed', pay: 'Payments', noPay: 'No payment yet.',
+    seePhoto: 'See your bill photo', disagree: 'Don\'t agree with a change? Tell the Golden Knife office.', rateWas: 'Your rate was ₹{n}',
+    extraOk: 'approved', extraNo: 'not approved', items: 'Items', back: 'Back',
   },
 };
 let lang = 'hi';
 try { lang = localStorage.getItem('gk_vendor_lang') || 'hi'; } catch (e) {}
 const t = (k, p) => (T[lang][k] || k).replace(/\{(\w+)\}/g, (_, x) => (p && p[x] != null ? p[x] : ''));
+const ul = (u) => (UL[lang][u] || u || '');
 const token = new URLSearchParams(location.search).get('t') || '';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
-const fmt = (n) => (n == null ? '' : (Math.round(n * 100) / 100).toLocaleString('en-IN'));
-const day = (s) => { try { return new Date(s).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
-let data = null;
-const state = {}; // line id -> { q, r, s, n }
+const num = (v) => { if (v == null || v === '') return null; const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+const r2 = (n) => Math.round(n * 100) / 100;
+const fmt = (n) => (n == null ? '' : r2(n).toLocaleString('en-IN'));
+const rs = (n) => '₹' + fmt(n || 0);
+const day = (s, time) => { try { const d = new Date(s); return d.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', time ? { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' } : { day: '2-digit', month: 'short' }); } catch (e) { return ''; } };
+
+let data = null, view = 'order', billView = null;
+const S = {}; // line id -> { q, r, u, p, rem }
+const X = {}; // order id -> extras [{ name, qty, unit, rate }]
+const P = {}; // order id -> photo-route total
 
 async function rpc(fn, body) {
-  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
-    method: 'POST',
-    headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const j = await res.json().catch(() => null);
   if (!res.ok) throw new Error((j && j.message) || 'ERR');
   return j;
 }
-
 function toast(m) { const el = document.getElementById('toast'); el.textContent = m; el.style.display = 'block'; setTimeout(() => (el.style.display = 'none'), 2600); }
 function errText(e) { const m = String(e && e.message); return m.includes('LINK_OFF') ? t('off') : m.includes('ORDER_CLOSED') ? t('closed') : m.includes('ALREADY_DISPATCHED') ? t('dispatched') : t('err'); }
+
+function initLine(l) {
+  if (S[l.id]) return;
+  let u = l.v_unit || l.unit, p = l.v_pack, q = l.v_qty, r = l.v_rate, rem = false;
+  if (!l.v_unit && l.v_qty == null && l.mem_unit && l.mem_unit !== l.unit && l.mem_pack > 0) {
+    u = l.mem_unit; p = l.mem_pack; rem = true;
+    q = Math.ceil(l.qty / l.mem_pack);
+    if (r == null && l.last_rate != null) r = r2(l.last_rate * l.mem_pack);
+  }
+  if (q == null) q = l.qty;
+  if (r == null) r = l.last_rate;
+  S[l.id] = { q: q == null ? '' : String(q), r: r == null ? '' : String(r), u, p: p == null ? '' : String(p), rem };
+}
+// what he sends in OUR unit (null = cannot tell yet)
+function baseQty(l, s) { const q = num(s.q); if (q == null) return null; if (s.u === l.unit) return q; const p = num(s.p); return p ? q * p : null; }
+function rowInfo(l) {
+  const s = S[l.id], q = num(s.q), r = num(s.r), b = baseQty(l, s);
+  const per = s.u === l.unit ? r : (num(s.p) ? r / num(s.p) : null); // rate per our unit
+  return {
+    amt: (q || 0) * (r || 0),
+    none: q != null && q <= 0,
+    less: q != null && q > 0 && b != null && b < l.qty,
+    high: l.last_rate != null && per != null && per > l.last_rate + 0.001,
+    b,
+  };
+}
+function orderTotal(o) {
+  let s = 0;
+  for (const l of o.lines || []) s += rowInfo(l).amt;
+  for (const x of X[o.id] || []) s += (num(x.qty) || 0) * (num(x.rate) || 0);
+  return s;
+}
 
 async function load() {
   document.getElementById('lang').textContent = t('other');
@@ -122,76 +194,206 @@ async function load() {
   if (!token) { document.getElementById('app').innerHTML = '<p class="msg">' + t('off') + '</p>'; return; }
   try {
     data = await rpc('vendor_portal', { p_token: token });
-    for (const o of data.orders) for (const l of o.lines || []) {
-      if (!state[l.id]) state[l.id] = {
-        q: l.v_qty != null ? l.v_qty : l.qty,
-        r: l.v_rate != null ? l.v_rate : l.last_rate,
-        s: l.v_status || 'ok',
-        n: l.v_note || '',
-      };
+    for (const o of data.orders) {
+      for (const l of o.lines || []) initLine(l);
+      if (!X[o.id]) X[o.id] = (o.extras || []).map((x) => ({ name: x.name, qty: String(x.qty), unit: x.unit || 'kg', rate: x.rate == null ? '' : String(x.rate) }));
+      if (P[o.id] == null) P[o.id] = o.vendor_total != null && o.photos ? String(o.vendor_total) : '';
     }
     render();
   } catch (e) { document.getElementById('app').innerHTML = '<p class="msg">' + esc(errText(e)) + '</p>'; }
 }
 
-function lineHtml(o, l, locked) {
-  const s = state[l.id];
-  const higher = l.last_rate != null && num(s.r) != null && num(s.r) > l.last_rate;
-  const dis = locked ? 'disabled' : '';
-  return '<div class="item" data-line="' + l.id + '">' +
-    '<div class="iname">' + esc(l.item) + '</div>' +
-    '<div class="iwant">' + t('want') + ': <b>' + fmt(l.qty) + ' ' + esc(l.unit) + '</b></div>' +
-    '<div class="seg">' + ['ok', 'short', 'na'].map((k) =>
-      '<button type="button" ' + dis + ' class="' + k + (s.s === k ? ' on' : '') + '" data-act="st" data-v="' + k + '">' + t(k === 'ok' ? 'have' : k) + '</button>').join('') + '</div>' +
-    (s.s === 'na' ? '' :
-      '<div class="row"><label>' + t('qty') + ' (' + esc(l.unit) + ')<input ' + dis + ' inputmode="decimal" data-act="q" value="' + esc(s.q) + '"></label>' +
-      '<label>' + esc(t('rate', { u: l.unit || '1' })) + '<input ' + dis + ' inputmode="decimal" data-act="r" value="' + esc(s.r == null ? '' : s.r) + '"></label></div>' +
-      (higher ? '<div class="warn">' + esc(t('higher', { old: fmt(l.last_rate), new: fmt(num(s.r)) })) + '</div>' : '')) +
-    '<input class="inote" ' + dis + ' data-act="n" placeholder="' + esc(t('itemNote')) + '" value="' + esc(s.n) + '">' +
+function unitSelect(cur, attrs) {
+  return '<select class="unit" ' + attrs + '>' + UNITS.map((u) => '<option value="' + u + '"' + (u === cur ? ' selected' : '') + '>' + esc(ul(u)) + '</option>').join('') + '</select>';
+}
+function lineHtml(l, locked) {
+  const s = S[l.id], i = rowInfo(l), dis = locked ? 'disabled' : '';
+  const other = s.u !== l.unit;
+  return '<div class="row" data-line="' + l.id + '"><div class="g5">' +
+    '<div><div class="nm">' + esc(l.item) + '</div>' +
+      (other && s.rem ? '<div class="sub">' + t('sameAsLast') + ': ' + esc(ul(s.u)) + ' × ' + esc(s.p) + ' ' + esc(ul(l.unit)) + '</div>' : '') +
+      '<div class="sub red" data-high' + (i.high ? '' : ' hidden') + '>' + esc(t('lastWas', { n: fmt(other && num(s.p) ? l.last_rate * num(s.p) : l.last_rate) })) + '</div></div>' +
+    '<span class="r" style="font-size:12px;color:var(--muted)">' + fmt(l.qty) + ' ' + esc(ul(l.unit)) + '</span>' +
+    '<div><input class="cell' + (i.none ? ' none' : i.less ? ' less' : '') + '" inputmode="decimal" data-f="q" value="' + esc(s.q) + '" ' + dis + ' aria-label="' + t('send') + '">' +
+      unitSelect(s.u, 'data-f="u" ' + dis + ' aria-label="unit"') + '</div>' +
+    '<input class="cell' + (i.high ? ' high' : '') + '" inputmode="decimal" data-f="r" value="' + esc(s.r) + '" ' + dis + ' aria-label="' + t('rate') + '">' +
+    '<span class="amt" data-amt>' + (i.amt ? rs(i.amt) : '—') + '</span></div>' +
+    (other ? '<div class="pack">' + esc(t('packQ', { u: ul(s.u) })) + '<input inputmode="decimal" data-f="p" value="' + esc(s.p) + '" ' + dis + '>' + esc(ul(l.unit)) +
+      '<span style="flex:1"></span><span class="muted" data-base>= ' + (i.b == null ? '?' : fmt(i.b) + ' ' + esc(ul(l.unit))) + '</span></div>' : '') +
     '</div>';
 }
+function extraHtml(o, x, k, locked) {
+  const dis = locked ? 'disabled' : '', amt = (num(x.qty) || 0) * (num(x.rate) || 0);
+  return '<div class="row" data-extra="' + k + '"><div class="g5">' +
+    '<div><input class="xname" data-x="name" value="' + esc(x.name) + '" placeholder="' + esc(t('itemName')) + '" ' + dis + '><div class="sub red">' + t('notOrdered') + '</div></div>' +
+    '<span class="r" style="color:var(--muted)">—</span>' +
+    '<div><input class="cell" inputmode="decimal" data-x="qty" value="' + esc(x.qty) + '" ' + dis + '>' + unitSelect(x.unit, 'data-x="unit" ' + dis) + '</div>' +
+    '<input class="cell" inputmode="decimal" data-x="rate" value="' + esc(x.rate) + '" ' + dis + '>' +
+    '<span class="amt" data-amt>' + (amt ? rs(amt) : '—') + '</span></div></div>';
+}
+function orderHtml(o) {
+  const locked = !!o.dispatched_at;
+  let h = '<div class="who"><div><div class="n">' + esc(data.vendor) + '</div><div class="s">' + esc(data.site) + '</div></div>' +
+    '<div class="s r">' + t('order') + '<br>' + esc(day(o.sent_at, true)) + '</div></div>';
+  if (o.note) h += '<div class="hint" style="padding-bottom:6px"><b>' + t('ourNote') + ':</b> ' + esc(o.note) + '</div>';
+  h += '<div class="box" data-order="' + o.id + '"><div class="g5 hd"><span>' + t('item') + '</span><span class="r">' + t('need') + '</span><span class="c">' + t('send') +
+    '</span><span class="c">' + t('rate') + '</span><span class="r">' + t('amount') + '</span></div>' +
+    (o.lines || []).map((l) => lineHtml(l, locked)).join('') +
+    (X[o.id] || []).map((x, k) => extraHtml(o, x, k, locked)).join('') +
+    (locked ? '' : '<button type="button" class="add" data-a="add">' + t('add') + '</button>') +
+    '<div class="tot"><span>' + t('total') + '</span><span data-total>' + rs(orderTotal(o)) + '</span></div></div>';
+  if (locked) return h + '<div class="done">' + t('dispatched') + ' · ' + esc(day(o.dispatched_at, true)) + '</div>';
+  h += '<div class="hint">' + t('hint') + '</div><div class="act" data-order="' + o.id + '">' +
+    '<input type="text" data-a="note" placeholder="' + esc(t('note')) + '" value="' + esc(o.vendor_note || '') + '">' +
+    '<label class="tick"><input type="checkbox" data-a="tick"> <span>' + t('tick') + '</span></label>' +
+    '<div class="btns"><button type="button" class="btn" data-a="save">' + t('save') + '</button><button type="button" class="btn go" data-a="go" disabled>' + t('go') + '</button></div></div>' +
+    '<div class="photo" data-order="' + o.id + '"><div class="t">' + t('photoT') + '</div>' +
+    (o.photos ? '<div class="got">' + esc(t('photoGot', { n: o.photos })) + '</div>' : '') +
+    '<div class="l">' + (o.photos >= 5 ? '' : '<button type="button" data-a="photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>' + t(o.photos ? 'photoMore' : 'photoB') + '</button>') +
+    '<label><span>' + t('totalRs') + '</span><input inputmode="decimal" data-a="ptotal" placeholder="' + esc(t('billTotal')) + '" value="' + esc(P[o.id] || '') + '"></label></div></div>';
+  return h;
+}
 
-function total(o) { return (o.lines || []).reduce((a, l) => { const s = state[l.id]; return s.s === 'na' ? a : a + (num(s.q) || 0) * (num(s.r) || 0); }, 0); }
+function accountHtml() {
+  const a = data.account;
+  let h = '<div class="who"><div class="n">' + esc(data.vendor) + '</div></div><div class="k3">' +
+    '<div style="background:var(--badsoft);border:0"><small>' + t('due') + '</small><b style="color:var(--bad)">' + rs(a.due) + '</b></div>' +
+    '<div><small>' + t('monthBills') + '</small><b>' + rs(a.month_bills) + '</b></div>' +
+    '<div style="background:var(--oksoft);border:0"><small>' + t('monthPaid') + '</small><b style="color:var(--ok)">' + rs(a.month_paid) + '</b></div></div>';
+  h += '<div class="box"><div class="g4 hd"><span>' + t('date') + '</span><span>' + t('site') + '</span><span class="r">' + t('bill') + '</span><span class="r">' + t('status') + '</span></div>';
+  if (!a.bills.length) h += '<div class="msg" style="padding:16px">' + t('noBills') + '</div>';
+  for (const b of a.bills) {
+    const due = r2(b.amount - b.paid);
+    const st = b.status === 'Paid' || due <= 0 ? '<span class="st p">' + t('paid') + '</span>' : b.status === 'Partial' ? '<span class="st h">' + esc(t('partDue', { n: fmt(due) })) + '</span>' : '<span class="st u">' + t('unpaid') + '</span>';
+    const tag = b.changes > 0 ? '<span class="tag red">' + esc(t('changes', { n: b.changes })) + '</span>' : b.manual ? '<span class="tag" style="color:var(--muted)">' + t('manual') + '</span>' : '';
+    h += '<button type="button" class="bill g4" data-bill="' + b.id + '"><span>' + esc(day(b.date)) + '</span><span class="muted">' + esc(b.site || '') + '</span>' +
+      '<span class="r"><b>' + rs(b.amount) + '</b>' + tag + '</span>' + st + '</button>';
+  }
+  return h + '</div><div class="hint" style="padding-bottom:16px">' + t('wrong') + '</div>';
+}
+
+function billHtml(b) {
+  const due = r2(b.amount - b.paid);
+  let h = '<div class="who"><div><button type="button" class="back" data-a="back" aria-label="' + t('back') + '">‹</button><b>' + t('bill') + ' · ' + esc(day(b.date)) + ' · ' + esc(b.site || '') + '</b></div></div>';
+  h += '<div class="sum">';
+  if (b.vendor_total != null) h += '<div class="muted"><span>' + t('yourBill') + '</span><span>' + rs(b.vendor_total) + '</span></div>' +
+    (Math.abs(b.vendor_total - b.amount) >= 1 ? '<div class="red"><span>' + t('changed') + '</span><span>' + (b.amount < b.vendor_total ? '− ' : '+ ') + rs(Math.abs(b.vendor_total - b.amount)) + '</span></div>' : '');
+  h += '<div class="big"><span>' + t('passed') + '</span><span>' + rs(b.amount) + '</span></div>' +
+    '<div class="muted"><span>' + esc(t('passedBy', { by: b.by || '—', d: day(b.passed_at, true) })) + '</span><span class="' + (due > 0 ? 'red' : 'got') + '">' + (due > 0 ? esc(t('partDue', { n: fmt(due) })) : t('paid')) + '</span></div></div>';
+  if (b.lines && b.lines.length) {
+    h += '<div class="box" style="margin-top:10px"><div class="g5b hd"><span>' + t('item') + '</span><span class="r">' + t('youSent') + '</span><span class="r">' + t('weGot') + '</span><span class="r">' + t('rate') + '</span><span class="r">' + t('amount') + '</span></div>';
+    for (const l of b.lines) {
+      const gotDiff = l.got != null && l.sent_unit === l.unit && Math.abs(l.got - l.sent) > 0.001;
+      const rateDiff = l.v_rate != null && l.rate != null && Math.abs(l.v_rate - l.rate) > 0.001;
+      h += '<div class="row' + (gotDiff || rateDiff || l.why ? ' hot' : '') + '"><div class="g5b"><span style="font-weight:600">' + esc(l.item) + '</span>' +
+        '<span class="r muted">' + fmt(l.sent) + ' ' + esc(ul(l.sent_unit)) + '</span>' +
+        '<span class="r' + (gotDiff ? ' red' : '') + '">' + (l.got == null ? '—' : fmt(l.got) + ' ' + esc(ul(l.unit))) + '</span>' +
+        '<span class="r' + (rateDiff ? ' red' : '') + '">' + (l.rate == null ? '—' : rs(l.rate)) + '</span>' +
+        '<span class="amt">' + rs((l.got || 0) * (l.rate || 0)) + '</span></div>' +
+        (l.why || rateDiff ? '<div class="why">' + esc([l.why, rateDiff ? t('rateWas', { n: fmt(l.v_rate) }) : ''].filter(Boolean).join(' · ')) + '</div>' : '') + '</div>';
+    }
+    for (const x of b.extras || []) {
+      h += '<div class="row' + (x.status === 'rejected' ? ' hot' : '') + '"><div class="g5b"><span style="font-weight:600">' + esc(x.name) + '</span><span class="r muted">' + fmt(x.qty) + ' ' + esc(ul(x.unit)) +
+        '</span><span class="r ' + (x.status === 'rejected' ? 'red' : '') + '">' + (x.status === 'approved' ? t('extraOk') : x.status === 'rejected' ? t('extraNo') : '—') + '</span><span class="r">' + (x.rate == null ? '—' : rs(x.rate)) + '</span><span></span></div>' +
+        '<div class="why">' + t('notOrdered') + '</div></div>';
+    }
+    h += '<div class="tot" style="font-size:16px"><span>' + t('totalPassed') + '</span><span>' + rs(b.amount) + '</span></div></div>';
+  } else if (b.desc) {
+    h += '<div class="sum" style="margin-top:10px"><b style="font-size:13px">' + t('items') + '</b><span style="font-size:13px">' + esc(b.desc) + '</span></div>';
+  }
+  h += '<div class="sum" style="margin-top:10px"><b style="font-size:13px">' + t('pay') + '</b>' +
+    (b.payments.length ? b.payments.map((p) => '<div><span>' + esc(day(p.date)) + (p.mode ? ' · ' + esc(p.mode) : '') + '</span><span class="got">' + rs(p.amount) + '</span></div>').join('') : '<span class="muted">' + t('noPay') + '</span>') +
+    (b.photo ? '<a href="' + esc(b.photo) + '" target="_blank" rel="noopener" style="font-weight:700;color:#8a6416">' + t('seePhoto') + '</a>' : '') + '</div>';
+  return h + '<div class="hint" style="padding-bottom:16px">' + t('disagree') + '</div>';
+}
 
 function render() {
+  const tabs = document.getElementById('tabs');
+  tabs.hidden = !data.account;
+  document.getElementById('tabO').textContent = t('order') + ' (' + data.orders.filter((o) => !o.dispatched_at).length + ')';
+  document.getElementById('tabA').textContent = data.account ? t('account') + ' · ' + t('due') + ' ' + rs(data.account.due) : '';
+  document.getElementById('tabO').classList.toggle('on', view === 'order');
+  document.getElementById('tabA').classList.toggle('on', view !== 'order');
   const app = document.getElementById('app');
-  let h = '<div class="who"><h1>' + esc(data.vendor) + '</h1><p>' + t('site') + ': ' + esc(data.site) + '</p></div>';
-  if (!data.orders.length) h += '<div class="card msg">' + t('none') + '</div>';
-  for (const o of data.orders) {
-    const locked = !!o.dispatched_at;
-    h += '<div class="card" data-order="' + o.id + '">' +
-      '<div class="ohead"><span>' + t('orderOf') + ' · ' + esc(day(o.sent_at)) + '</span>' +
-      (o.saved_at && !locked ? '<span>' + t('savedAt') + ' ' + esc(day(o.saved_at)) + '</span>' : '') + '</div>' +
-      (o.note ? '<div class="note">' + t('ourNote') + ': ' + esc(o.note) + '</div>' : '') +
-      (locked ? '' : '<div class="photo">' + (o.photos ? '<div class="got">' + esc(t('photoGot', { n: o.photos })) + '</div>' : t('photoAsk')) +
-        (o.photos >= 5 ? '' : '<button type="button" data-act="photo">' + t(o.photos ? 'photoMore' : 'photoBtn') + '</button>') + '</div>') +
-      (o.lines || []).map((l) => lineHtml(o, l, locked)).join('') +
-      '<div class="total"><span>' + t('total') + '</span><span data-total>₹' + fmt(total(o)) + '</span></div>' +
-      (locked
-        ? '<div class="done">' + t('dispatched') + ' · ' + esc(day(o.dispatched_at)) + '</div>'
-        : '<textarea data-act="on" placeholder="' + esc(t('orderNote')) + '">' + esc(o.vendor_note || '') + '</textarea>' +
-          '<label class="check"><input type="checkbox" data-act="tick"> <span>' + t('tick') + '</span></label>' +
-          '<div class="btns"><button class="btn save" type="button" data-act="save">' + t('save') + '</button>' +
-          '<button class="btn go" type="button" data-act="go" disabled>' + t('dispatch') + '</button></div>') +
-      '</div>';
+  if (view === 'bill' && billView) app.innerHTML = billHtml(billView);
+  else if (view === 'account' && data.account) app.innerHTML = accountHtml();
+  else app.innerHTML = data.orders.length ? data.orders.map(orderHtml).join('<div style="height:18px"></div>') : '<p class="msg">' + t('none') + '</p>';
+}
+
+function refreshRow(o, l) {
+  const el = document.querySelector('[data-line="' + l.id + '"]');
+  if (!el) return;
+  const s = S[l.id], i = rowInfo(l);
+  const q = el.querySelector('[data-f="q"]'), r = el.querySelector('[data-f="r"]');
+  q.className = 'cell' + (i.none ? ' none' : i.less ? ' less' : '');
+  r.className = 'cell' + (i.high ? ' high' : '');
+  el.querySelector('[data-amt]').textContent = i.amt ? rs(i.amt) : '—';
+  const hi = el.querySelector('[data-high]');
+  hi.hidden = !i.high;
+  hi.textContent = t('lastWas', { n: fmt(s.u !== l.unit && num(s.p) ? l.last_rate * num(s.p) : l.last_rate) });
+  const b = el.querySelector('[data-base]');
+  if (b) b.textContent = '= ' + (i.b == null ? '?' : fmt(i.b) + ' ' + ul(l.unit));
+}
+function refreshTotal(o) { const el = document.querySelector('.box[data-order="' + o.id + '"] [data-total]'); if (el) el.textContent = rs(orderTotal(o)); }
+const findOrder = (el) => { const c = el.closest('[data-order]'); return c && data.orders.find((x) => x.id === c.dataset.order); };
+
+document.addEventListener('input', (ev) => {
+  const el = ev.target; if (!data) return;
+  const o = findOrder(el); if (!o) return;
+  if (el.dataset.a === 'tick') { document.querySelector('.act[data-order="' + o.id + '"] [data-a="go"]').disabled = !el.checked; return; }
+  if (el.dataset.a === 'ptotal') { P[o.id] = el.value; return; }
+  const lineEl = el.closest('[data-line]');
+  if (lineEl && el.dataset.f && el.dataset.f !== 'u') {
+    const l = o.lines.find((x) => x.id === lineEl.dataset.line);
+    S[l.id][el.dataset.f] = el.value; refreshRow(o, l); refreshTotal(o); return;
   }
-  app.innerHTML = h;
-}
+  const exEl = el.closest('[data-extra]');
+  if (exEl && el.dataset.x && el.dataset.x !== 'unit') {
+    const x = X[o.id][+exEl.dataset.extra]; x[el.dataset.x] = el.value;
+    const amt = (num(x.qty) || 0) * (num(x.rate) || 0); exEl.querySelector('[data-amt]').textContent = amt ? rs(amt) : '—'; refreshTotal(o);
+  }
+});
+document.addEventListener('change', (ev) => {
+  const el = ev.target; if (!data) return;
+  const o = findOrder(el); if (!o) return;
+  const lineEl = el.closest('[data-line]');
+  if (lineEl && el.dataset.f === 'u') {
+    const l = o.lines.find((x) => x.id === lineEl.dataset.line), s = S[l.id];
+    s.u = el.value; s.rem = false;
+    if (s.u === l.unit) s.p = '';
+    render(); return;
+  }
+  const exEl = el.closest('[data-extra]');
+  if (exEl && el.dataset.x === 'unit') X[o.id][+exEl.dataset.extra].unit = el.value;
+});
+document.addEventListener('click', async (ev) => {
+  const el = ev.target.closest('[data-a], [data-bill], #tabO, #tabA'); if (!el || !data) return;
+  if (el.id === 'tabO') { view = 'order'; render(); return; }
+  if (el.id === 'tabA') { view = 'account'; render(); return; }
+  if (el.dataset.bill) {
+    try { billView = await rpc('vendor_portal_bill', { p_token: token, p_purchase: el.dataset.bill }); view = 'bill'; render(); window.scrollTo(0, 0); } catch (e) { toast(errText(e)); }
+    return;
+  }
+  const a = el.dataset.a;
+  if (a === 'back') { view = 'account'; render(); return; }
+  const o = findOrder(el); if (!o) return;
+  if (a === 'add') { (X[o.id] = X[o.id] || []).push({ name: '', qty: '', unit: 'kg', rate: '' }); render(); return; }
+  if (a === 'photo') { pickPhoto(o); return; }
+  if (a === 'save') save(o, false);
+  if (a === 'go' && confirm(t('sure'))) save(o, true);
+});
 
-function payload(o) {
-  return (o.lines || []).map((l) => {
-    const s = state[l.id];
-    return { id: l.id, v_status: s.s, v_qty: s.s === 'na' ? 0 : num(s.q), v_rate: num(s.r), v_note: s.n };
-  });
-}
-
-async function save(o, card, dispatch) {
-  const note = (card.querySelector('[data-act="on"]') || {}).value || '';
-  card.querySelectorAll('.btn').forEach((b) => (b.disabled = true));
+async function save(o, dispatch) {
+  const act = document.querySelector('.act[data-order="' + o.id + '"]');
+  const note = act ? act.querySelector('[data-a="note"]').value : '';
+  const photoOnly = o.photos > 0 && num(P[o.id]) != null;
+  const lines = photoOnly ? [] : (o.lines || []).map((l) => { const s = S[l.id]; return { id: l.id, v_qty: num(s.q), v_rate: num(s.r), v_unit: s.u, v_pack: s.u === l.unit ? null : num(s.p) }; });
+  const extras = (X[o.id] || []).filter((x) => x.name.trim() && num(x.qty)).map((x) => ({ name: x.name.trim(), qty: num(x.qty), unit: x.unit, rate: num(x.rate) }));
+  if (act) act.querySelectorAll('.btn').forEach((b) => (b.disabled = true));
   try {
-    await rpc('vendor_portal_save', { p_token: token, p_order: o.id, p_lines: payload(o), p_note: note, p_dispatch: dispatch });
+    await rpc('vendor_portal_save', { p_token: token, p_order: o.id, p_lines: lines, p_note: note, p_dispatch: dispatch, p_total: photoOnly ? num(P[o.id]) : null, p_extras: extras });
     toast(dispatch ? t('sent') : t('saved'));
-    data = null; for (const k in state) delete state[k];
+    for (const k in S) delete S[k]; for (const k in X) delete X[k];
     await load();
   } catch (e) { toast(errText(e)); load(); }
 }
@@ -199,86 +401,32 @@ async function save(o, card, dispatch) {
 // bill photo: camera / gallery -> made small on the phone (max 1400 px, JPEG) -> photo-upload function (checked by the link's code)
 function pickPhoto(o) {
   const inp = document.createElement('input');
-  inp.type = 'file';
-  inp.accept = 'image/*';
-  inp.setAttribute('capture', 'environment');
+  inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment');
   inp.onchange = async () => {
-    const f = inp.files && inp.files[0];
-    if (!f) return;
+    const f = inp.files && inp.files[0]; if (!f) return;
     toast(t('uploading'));
     try {
       const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
       const k = Math.min(1, 1400 / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      const b64 = c.toDataURL('image/jpeg', 0.72).split(',')[1];
-      const res = await fetch(SUPABASE_URL + '/functions/v1/photo-upload', {
-        method: 'POST',
-        headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ vendor_token: token, order_id: o.id, data: b64 }),
-      });
+      const res = await fetch(SUPABASE_URL + '/functions/v1/photo-upload', { method: 'POST', headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vendor_token: token, order_id: o.id, data: c.toDataURL('image/jpeg', 0.72).split(',')[1] }) });
       const j = await res.json().catch(() => ({}));
       if (!res.ok || !j.ok) throw new Error(j.error || 'ERR');
-      data = null; for (const x in state) delete state[x];
       await load();
     } catch (e) { toast(errText(e)); }
   };
   inp.click();
 }
 
-document.addEventListener('click', (ev) => {
-  const el = ev.target.closest('[data-act]');
-  if (!el || !data) return;
-  if (el.id === 'lang') return;
-  const card = el.closest('[data-order]');
-  const o = card && data.orders.find((x) => x.id === card.dataset.order);
-  const act = el.dataset.act;
-  if (act === 'st') {
-    const id = el.closest('[data-line]').dataset.line;
-    state[id].s = el.dataset.v;
-    if (el.dataset.v === 'ok') { const l = o.lines.find((x) => x.id === id); if (num(state[id].q) == null || num(state[id].q) < l.qty) state[id].q = l.qty; }
-    render();
-  } else if (act === 'photo') pickPhoto(o);
-  else if (act === 'save') save(o, card, false);
-  else if (act === 'go') { if (confirm(t('sure'))) save(o, card, true); }
-});
-
-document.addEventListener('input', (ev) => {
-  const el = ev.target;
-  const act = el.dataset && el.dataset.act;
-  if (!act || !data) return;
-  const card = el.closest('[data-order]');
-  const o = card && data.orders.find((x) => x.id === card.dataset.order);
-  if (act === 'tick') { card.querySelector('[data-act="go"]').disabled = !el.checked; return; }
-  const lineEl = el.closest('[data-line]');
-  if (!lineEl) return;
-  const id = lineEl.dataset.line, l = o.lines.find((x) => x.id === id), s = state[id];
-  if (act === 'q') {
-    s.q = el.value;
-    const q = num(el.value);
-    if (q != null && q < l.qty && s.s === 'ok') { s.s = 'short'; lineEl.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.v === 'short')); }
-  }
-  if (act === 'n') s.n = el.value;
-  if (act === 'r') {
-    s.r = el.value;
-    const higher = l.last_rate != null && num(el.value) != null && num(el.value) > l.last_rate;
-    let w = lineEl.querySelector('.warn');
-    if (higher) {
-      if (!w) { w = document.createElement('div'); w.className = 'warn'; el.closest('.row').after(w); }
-      w.textContent = t('higher', { old: fmt(l.last_rate), new: fmt(num(el.value)) });
-    } else if (w) w.remove();
-  }
-  card.querySelector('[data-total]').textContent = '₹' + fmt(total(o));
-});
-
 document.getElementById('lang').addEventListener('click', () => {
   lang = lang === 'hi' ? 'en' : 'hi';
   try { localStorage.setItem('gk_vendor_lang', lang); } catch (e) {}
   document.getElementById('lang').textContent = t('other');
+  document.documentElement.lang = lang;
   if (data) render(); else load();
 });
-
 document.getElementById('loading').textContent = t('loading');
 load();
 </script>
