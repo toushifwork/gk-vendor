@@ -64,7 +64,7 @@
   .k3 div { border-radius:10px; padding:8px; background:#fff; border:1px solid var(--line); }
   .k3 small { display:block; font-size:11px; color:var(--muted); }
   .k3 b { font-size:17px; }
-  .g4 { display:grid; grid-template-columns:58px 40px minmax(0,1fr) 84px; gap:4px; align-items:center; }
+  .g4 { display:grid; grid-template-columns:52px 66px minmax(0,1fr) 84px; gap:4px; align-items:center; }
   .bill { padding:8px; border-top:1px solid var(--soft); font-size:13px; width:100%; background:none; border-left:0; border-right:0; border-bottom:0; text-align:left; color:inherit; }
   .st { text-align:right; font-size:11.5px; font-weight:800; }
   .st.p { color:var(--ok); } .st.u { color:var(--bad); } .st.h { color:var(--warn); }
@@ -76,6 +76,9 @@
   .hot { background:#fff4f2; }
   .why { font-size:11.5px; color:#8a2a1e; margin-top:2px; }
   .back { background:none; border:0; color:var(--gold); font-weight:800; font-size:20px; padding:0 6px 0 0; }
+  .callbar { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+  .callbtn { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ok); font-weight:800; font-size:12px; text-decoration:none; }
+  .help { margin:12px 8px 0; padding:10px; border-radius:10px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; gap:8px; font-size:13px; }
   .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; display:none; z-index:9; }
 </style>
 </head>
@@ -110,7 +113,7 @@ const T = {
     wrong: 'हिसाब में गलती लगे तो Golden Knife ऑफिस को बताएं।', yourBill: 'आपका बिल', changed: 'बदलाव', passed: 'पास हुआ बिल',
     passedBy: 'पास किया: {by} · {d}', youSent: 'आपने भेजा', weGot: 'हमें मिला', totalPassed: 'कुल पास', pay: 'भुगतान', noPay: 'अभी कोई भुगतान नहीं हुआ।',
     seePhoto: 'आपके बिल की फोटो', seeGoods: 'माल की फोटो (हमने ली)', disagree: 'किसी बदलाव से सहमत नहीं? Golden Knife ऑफिस को बताएं।', rateWas: 'आपका रेट ₹{n} था',
-    extraOk: 'मंज़ूर', extraNo: 'नामंज़ूर', items: 'सामान', back: 'वापस',
+    extraOk: 'मंज़ूर', extraNo: 'नामंज़ूर', items: 'सामान', back: 'वापस', orderedBy: 'ऑर्डर: {n}', help: 'कोई परेशानी? {n} से बात करें', call: 'कॉल',
   },
   en: {
     other: 'हिंदी', loading: 'Loading…', order: 'Order', account: 'Account', due: 'Due', item: 'Item', need: 'Need', send: 'You send',
@@ -127,7 +130,7 @@ const T = {
     wrong: 'Something wrong in the account? Tell the Golden Knife office.', yourBill: 'Your bill', changed: 'Changes', passed: 'Bill passed',
     passedBy: 'Passed by {by} · {d}', youSent: 'You sent', weGot: 'We got', totalPassed: 'Total passed', pay: 'Payments', noPay: 'No payment yet.',
     seePhoto: 'Your bill photo', seeGoods: 'Goods photo (taken by us)', disagree: 'Don\'t agree with a change? Tell the Golden Knife office.', rateWas: 'Your rate was ₹{n}',
-    extraOk: 'approved', extraNo: 'not approved', items: 'Items', back: 'Back',
+    extraOk: 'approved', extraNo: 'not approved', items: 'Items', back: 'Back', orderedBy: 'Ordered by {n}', help: 'Any problem? Talk to {n}', call: 'Call',
   },
 };
 let lang = 'hi';
@@ -140,6 +143,10 @@ const num = (v) => { if (v == null || v === '') return null; const n = parseFloa
 const r2 = (n) => Math.round(n * 100) / 100;
 const fmt = (n) => (n == null ? '' : r2(n).toLocaleString('en-IN'));
 const rs = (n) => '₹' + fmt(n || 0);
+const tel = (p) => String(p || '').replace(/[^0-9+]/g, '');
+const PHONE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>';
+const callLink = (p) => (tel(p) ? '<a class="callbtn" href="tel:' + esc(tel(p)) + '">' + PHONE_SVG + esc(t('call')) + '</a>' : '');
+const helpHtml = () => (data && data.help ? '<div class="help"><span style="flex:1">' + esc(t('help', { n: data.help.name })) + '</span>' + callLink(data.help.phone) + '</div>' : '');
 const day = (s, time) => { try { const d = new Date(s); return d.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', time ? { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' } : { day: '2-digit', month: 'short' }); } catch (e) { return ''; } };
 
 let data = null, view = 'order', billView = null;
@@ -235,6 +242,7 @@ function orderHtml(o) {
   const locked = !!o.dispatched_at;
   let h = '<div class="who"><div><div class="n">' + esc(data.vendor) + '</div><div class="s">' + esc(data.site) + '</div></div>' +
     '<div class="s r">' + t('order') + '<br>' + esc(day(o.sent_at, true)) + '</div></div>';
+  if (o.by_name) h += '<div class="callbar" style="padding:0 12px 6px"><span>' + esc(t('orderedBy', { n: o.by_name })) + '</span>' + callLink(o.by_phone) + '</div>';
   if (o.note) h += '<div class="hint" style="padding-bottom:6px"><b>' + t('ourNote') + ':</b> ' + esc(o.note) + '</div>';
   h += '<div class="box" data-order="' + o.id + '"><div class="g5 hd"><span>' + t('item') + '</span><span class="r">' + t('need') + '</span><span class="c">' + t('send') +
     '</span><span class="c">' + t('rate') + '</span><span class="r">' + t('amount') + '</span></div>' +
@@ -266,10 +274,10 @@ function accountHtml() {
     const due = r2(b.amount - b.paid);
     const st = b.status === 'Paid' || due <= 0 ? '<span class="st p">' + t('paid') + '</span>' : b.status === 'Partial' ? '<span class="st h">' + esc(t('partDue', { n: fmt(due) })) + '</span>' : '<span class="st u">' + t('unpaid') + '</span>';
     const tag = b.changes > 0 ? '<span class="tag red">' + esc(t('changes', { n: b.changes })) + '</span>' : b.manual ? '<span class="tag" style="color:var(--muted)">' + t('manual') + '</span>' : '';
-    h += '<button type="button" class="bill g4" data-bill="' + b.id + '"><span>' + esc(day(b.date)) + '</span><span class="muted">' + esc(b.site || '') + '</span>' +
+    h += '<button type="button" class="bill g4" data-bill="' + b.id + '"><span>' + esc(day(b.date)) + '</span><span class="muted" style="line-height:1.15"><b style="color:var(--ink)">' + esc(b.site || '') + '</b>' + (b.by ? '<br><span style="font-size:10.5px">' + esc(b.by) + '</span>' : '') + '</span>' +
       '<span class="r"><b>' + rs(b.amount) + '</b>' + tag + '</span>' + st + '</button>';
   }
-  return h + '</div><div class="hint" style="padding-bottom:16px">' + t('wrong') + '</div>';
+  return h + '</div>' + helpHtml() + '<div class="hint" style="padding-bottom:16px">' + t('wrong') + '</div>';
 }
 
 function billHtml(b) {
@@ -317,7 +325,7 @@ function render() {
   const app = document.getElementById('app');
   if (view === 'bill' && billView) app.innerHTML = billHtml(billView);
   else if (view === 'account' && data.account) app.innerHTML = accountHtml();
-  else app.innerHTML = data.orders.length ? data.orders.map(orderHtml).join('<div style="height:18px"></div>') : '<p class="msg">' + t('none') + '</p>';
+  else app.innerHTML = (data.orders.length ? data.orders.map(orderHtml).join('<div style="height:18px"></div>') : '<p class="msg">' + t('none') + '</p>') + helpHtml();
 }
 
 function refreshRow(o, l) {
